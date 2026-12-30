@@ -1,6 +1,6 @@
 """Genera las páginas de soporte y privacidad de los juegos. Uso: python3 gen.py"""
 import html, pathlib
-MAIL="info@dcgeeks.net"; FECHA=("28 de diciembre de 2026","December 28, 2026")
+MAIL="info@dcgeeks.net"; FECHA=("28 de diciembre de 2026","December 28, 2026"); FECHAS={"the-magic-world":("30 de diciembre de 2026","December 30, 2026")}
 LOCAL=lambda n:( # es, en
  [("Datos que recogemos",f"Ninguno. {n} no recoge, envía ni comparte datos personales. No tiene cuentas, anuncios, compras, chat ni herramientas de seguimiento."),
   ("Datos guardados en el dispositivo","El avance y los ajustes se guardan solo en tu dispositivo. Se borran al desinstalar el juego.")],
@@ -33,6 +33,15 @@ J={
    ("Deleting your data","In the game: Settings → Delete my data. It removes your anonymous account, times and tracks.")]),
   [("¿Cómo se conduce?","Desliza para girar. Mantén y suelta en la zona dorada para el turbo."),("¿Cómo reporto una pista?","En Comunidad, abre el menú de la pista y elige Reportar pista o Bloquear creador.")],
   [("How do I drive?","Slide to steer. Hold and release in the gold zone for a boost."),("How do I report a track?","In Community, open the track menu and choose Report track or Block creator.")]),
+"the-magic-world":("The Magic World",(
+  [("Datos que recogemos","Ninguno. The Magic World no recoge, envía ni comparte datos personales. No tiene cuentas, anuncios, compras, chat ni herramientas de seguimiento."),
+   ("Datos guardados en el dispositivo","Los personajes, con el nombre que les pongas, las casas y los ajustes se guardan en tu dispositivo. Nosotros no podemos verlos. Se borran al desinstalar el juego."),
+   ("Copias de seguridad","Si haces copias de tu iPhone o iPad, la partida puede quedar incluida en ellas. Esas copias las gestionas tú con Apple.")],
+  [("Data we collect","None. The Magic World does not collect, send or share personal data. It has no accounts, ads, purchases, chat or tracking tools."),
+   ("Data kept on the device","Characters, with any names you give them, houses and settings are stored on your device. We cannot see them. They are deleted when you uninstall the game."),
+   ("Backups","If you back up your iPhone or iPad, the saved game may be included. You manage those backups with Apple.")]),
+  [("¿Cómo se juega?","Crea personajes, construye casas y decora sus habitaciones. Dales de comer, báñalos, acuéstalos y juega con ellos."),("¿Necesita internet?","No. Se juega sin conexión.")],
+  [("How do I play?","Create characters, build houses and decorate their rooms. Feed them, wash them, put them to bed and play with them."),("Does it need internet?","No. It plays offline.")]),
 }
 CSS="body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1.2rem;color:#1d1d28;background:#fff}h1{line-height:1.2}h2{font-size:1.15rem;margin-top:1.8rem}a{color:#0b57c2}section+section{border-top:1px solid #ddd;margin-top:3rem;padding-top:1rem}@media(prefers-color-scheme:dark){body{background:#14141c;color:#ececf4}a{color:#8ab8ff}section+section{border-color:#333}}"
 def page(t,body): return f'<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(t)}</title><style>{CSS}</style></head><body>{body}</body></html>\n'
@@ -40,8 +49,9 @@ def sec(lang,h,items,foot): return f'<section lang="{lang}"><h1>{html.escape(h)}
 C=lambda es:f'<h2>{"Contacto" if es else "Contact"}</h2><p><a href="mailto:{MAIL}">{MAIL}</a></p>'
 root=pathlib.Path(__file__).parent; links=""
 for slug,(n,(pes,pen),ses,sen) in J.items():
+    fes,fen=FECHAS.get(slug,FECHA)
     d=root/slug; (d/"privacidad").mkdir(parents=True,exist_ok=True)
-    (d/"privacidad/index.html").write_text(page(f"Privacidad · {n}",sec("es",f"Política de privacidad de {n}",[("Vigencia",f"Desde el {FECHA[0]}.")]+pes,C(1))+sec("en",f"{n} Privacy Policy",[("Effective date",FECHA[1]+".")]+pen,C(0))))
+    (d/"privacidad/index.html").write_text(page(f"Privacidad · {n}",sec("es",f"Política de privacidad de {n}",[("Vigencia",f"Desde el {fes}.")]+pes,C(1))+sec("en",f"{n} Privacy Policy",[("Effective date",fen+".")]+pen,C(0))))
     pv='<p><a href="privacidad/">Política de privacidad / Privacy policy</a></p>'
     (d/"index.html").write_text(page(f"Soporte · {n}",sec("es",f"Soporte de {n}",ses,C(1)+pv)+sec("en",f"{n} Support",sen,C(0))))
     links+=f'<li><a href="{slug}/">{html.escape(n)}</a></li>'
