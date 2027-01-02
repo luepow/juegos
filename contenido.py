@@ -53,16 +53,16 @@ JUEGOS = {
   edad="Pensado para niños y niñas de 3 a 6 años, con tres modos de juego para ajustar la dificultad.", edad_c="De 3 a 6 años", plat="iPhone y iPad con iOS 15 o posterior. Android 7 o posterior.", idioma="Español", con="Se juega sin conexión",
   pv="Mundos Aventura no recoge datos. El avance se guarda solo en el dispositivo.",
   mundos=[("bosque","Bosque","Se corre y se salta","run"),("dulces","Dulces","Se rebota en gelatina","jump"),("submarino","Submarino","Se nada","swim"),("nubes","Nubes","Se vuela","fly"),("planetas","Planetas","Se flota sin gravedad","fly")],
-  mundos_t="En cada mundo se juega distinto", mundos_n="Dibujos del juego. Las capturas llegan con la versión que estamos terminando.",
-  alt={"01-mapa":"Mapa de islas con los cinco mundos","02-bosque":"Tuny corre por el bosque","03-dulces":"Tuny salta en el reino de los dulces","04-submarino":"Tuny nada en el fondo del mar","05-nubes":"Tuny vuela entre nubes","06-planetas":"Tuny flota entre planetas"}), en=dict(
+  mundos_t="En cada mundo se juega distinto", mundos_n="Dibujos de los fondos del juego.",
+  alt={"01-mapa":"Mapa de islas con los cinco mundos","02-bosque":"Tuny corre junto a un búho dormido, con gemas y manzanas sobre plataformas de hierba","03-dulces":"Tuny corre frente a una tetera gigante hacia una laguna rosada con galletas","04-submarino":"Tuny nada dentro de una burbuja sobre una ballena dormida","05-nubes":"Tuny vuela con alas hacia una fila de monedas, sobre un molinillo de colores","06-planetas":"Tuny flota junto a un platillo volador con un extraterrestre"}), en=dict(
   lema="Five worlds and one brave bunny", gancho="Tuny runs through the forest, swims with the fish, flies among clouds and floats between planets.",
   que=["Join Tuny the bunny through 25 levels that open up step by step. The world moves when you walk, and you can always go back for whatever you missed.", "A guardian waits at the end of each world. Along the way there are eight friends to find, a shield, a magnet, wings and stars to throw. The voices name colours, numbers and objects in Spanish."],
   controles=[("palanca", "Stick", "Walk, go back, climb and duck."), ("boton", "Green button", "Jump. In water and air, it gives a push."), ("estrella", "Star button", "Throw stars once you have them.")],
   edad="Made for children aged 3 to 6, with three play modes to adjust the difficulty.", edad_c="Ages 3 to 6", plat="iPhone and iPad with iOS 15 or later. Android 7 or later.", idioma="Spanish (text and voices)", con="Plays offline",
   pv="Mundos Aventura collects no data. Progress is stored only on the device.",
   mundos=[("bosque","Forest","Run and jump","run"),("dulces","Candy","Bounce on jelly","jump"),("submarino","Underwater","Swim","swim"),("nubes","Clouds","Fly","fly"),("planetas","Planets","Float in zero gravity","fly")],
-  mundos_t="Every world plays differently", mundos_n="Artwork from the game. Screenshots arrive with the version we are finishing.",
-  alt={"01-mapa":"Island map with the five worlds","02-bosque":"Tuny runs through the forest","03-dulces":"Tuny jumps in the candy kingdom","04-submarino":"Tuny swims in the deep sea","05-nubes":"Tuny flies among clouds","06-planetas":"Tuny floats between planets"})),
+  mundos_t="Every world plays differently", mundos_n="Background artwork from the game.",
+  alt={"01-mapa":"Island map with the five worlds","02-bosque":"Tuny runs past a sleeping owl, with gems and apples on grassy platforms","03-dulces":"Tuny runs past a giant teapot towards a pink lagoon with cookies","04-submarino":"Tuny swims inside a bubble above a sleeping whale","05-nubes":"Tuny flies with wings towards a row of coins, above a colourful pinwheel","06-planetas":"Tuny floats beside a flying saucer with an alien"})),
 "pipojump": dict(nombre="PipoJump", alto=2, tienda="https://apps.apple.com/app/id6852208628", capturas_solo_es=True,
   soporte_oficial="https://pipojump.rork.app/support", privacidad_oficial="https://pipojump.rork.app/privacy", es=dict(
   lema="Saltos en familia", gancho="Un zorro, 18 niveles y un muro que se derrumba detrás de ti.",
